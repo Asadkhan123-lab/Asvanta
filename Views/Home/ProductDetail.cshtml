@@ -1,0 +1,26 @@
+﻿@model Asvanta.Models.Product
+
+<div class="container py-5">
+    <div class="row g-5">
+        <div class="col-md-6">
+            <img src="@Model.ImageUrl" class="img-fluid rounded shadow-sm w-100" alt="@Model.Name">
+        </div>
+        <div class="col-md-6">
+            <span class="badge bg-secondary mb-2">@Model.Category</span>
+            <h1 class="fw-bold">@Model.Name</h1>
+            <p class="text-warning mb-3"><i class="bi bi-star-fill"></i> @Model.Rating / 5.0 Rating</p>
+            <h2 class="text-accent fw-bold mb-4">$@Model.Price</h2>
+            <p class="text-muted mb-4">
+                Designed under Asvanta's quality benchmark. Built to provide ultimate everyday convenience with durable materials and smooth performance.
+            </p>
+            <div class="d-flex gap-3 mb-4">
+                <input type="number" class="form-control text-center" value="1" min="1" style="width: 80px;">
+                <button class="btn btn-brand btn-lg flex-grow-1"><i class="bi bi-cart-plus me-2"></i> Add to Cart</button>
+            </div>
+            <div class="p-3 bg-light rounded border">
+                <p class="mb-1"><i class="bi bi-truck text-success me-2"></i> Ships within 24 hours</p>
+                <p class="mb-0"><i class="bi bi-arrow-repeat text-primary me-2"></i> Free 30-Day Guarantee</p>
+            </div>
+        </div>
+    </div>
+</div>

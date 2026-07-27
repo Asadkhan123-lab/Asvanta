@@ -1,0 +1,77 @@
+﻿@model IEnumerable<Asvanta.Models.Product>
+<!-- Hero Section -->
+<section class="bg-light py-5 border-bottom">
+    <div class="container py-4">
+        <div class="row align-items-center gy-4">
+            <div class="col-lg-6">
+                <span class="badge bg-primary mb-2">Promise that we made </span>
+                <h1 class="display-4 fw-bold mb-3">Quality Meets Convenience.</h1>
+                <p class="lead text-secondary mb-4">
+                    At Asvanta, we curate premium, high-standard daily essentials designed to simplify your lifestyle and elevate your routine.
+                </p>
+                <a asp-action="Catalog" class="btn btn-brand btn-lg px-4 me-2">Explore Store</a>
+                <a asp-action="About" class="btn btn-outline-secondary btn-lg px-4">Our Mission</a>
+            </div>
+            <div class="flex-lg-column-reverse text-md-right">
+                <img src="~/images/ChatGPT Image Jul 25, 2026, 10_10_53 PM.png" class="img-fluid rounded shadow" alt="Asvanta Banner">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Value Props Grid -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-md-4">
+                <div class="p-4 border rounded shadow-sm h-100">
+                    <i class="bi bi-shield-check text-accent display-5 mb-3"></i>
+                    <h4>Premium Quality</h4>
+                    <p class="text-muted mb-0">Rigorously tested products built for durability and comfort.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 border rounded shadow-sm h-100">
+                    <i class="bi bi-truck text-accent display-5 mb-3"></i>
+                    <h4>Ultra Convenience</h4>
+                    <p class="text-muted mb-0">Fast, hassle-free shipping right to your doorstep.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 border rounded shadow-sm h-100">
+                    <i class="bi bi-arrow-counterclockwise text-accent display-5 mb-3"></i>
+                    <h4>Easy Returns</h4>
+                    <p class="text-muted mb-0">30-day no-questions-asked guarantee on all items.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold mb-0">Best Sellers</h2>
+            <a asp-action="Catalog" class="text-accent text-decoration-none fw-semibold">View All &rarr;</a>
+        </div>
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <img src="@item.ImageUrl" class="card-img-top" alt="@item.Name">
+                        <div class="card-body d-flex flex-column">
+                            <small class="text-muted">@item.Category</small>
+                            <h5 class="card-title fw-bold mt-1">@item.Name</h5>
+                            <div class="mt-auto d-flex justify-content-between align-items-center pt-3">
+                                <span class="fs-5 fw-bold text-dark">$@item.Price</span>
+                                <a asp-action="ProductDetail" asp-route-id="@item.Id" class="btn btn-sm btn-brand">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
